@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Inicio | Patitas Traviesas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <script src="js/demo.js" defer></script>
+</head>
+<body>
+<div class="demo-aviso">
+    <span><strong>Demo visual estática</strong> · Los datos son de prueba y las acciones no se guardan.</span>
+    <a href="../../#projects">← Volver al portfolio</a>
+</div>
+<header class="barra">
+    <div class="barra__contenido">
+        <a class="marca" href="index.html">
+            <span class="marca__icono" aria-hidden="true">🐾</span>
+            <span>Patitas Traviesas</span>
+        </a>
+        <nav class="menu" aria-label="Menú principal">
+            <a href="index.html" class="activo">Inicio</a>
+            <a href="animales.html" class="">Animales</a>
+            <a href="solicitudes.html" class="">Solicitudes</a>
+            <a href="historial.html" class="">Historial</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+
+<section class="portada">
+    <h1>Gestión del refugio</h1>
+    <p>Administrá los animales del refugio y sus solicitudes de adopción desde un solo lugar.</p>
+</section>
+
+<section class="tarjetas">
+    <a class="tarjeta" href="animales.html">
+        <span class="tarjeta__numero">12</span>
+        <span class="tarjeta__texto">Animales en total</span>
+    </a>
+    <a class="tarjeta tarjeta--disponible" href="animales.html?estado=DISPONIBLE">
+        <span class="tarjeta__numero">8</span>
+        <span class="tarjeta__texto">Disponibles</span>
+    </a>
+    <a class="tarjeta tarjeta--proceso" href="animales.html?estado=EN_PROCESO">
+        <span class="tarjeta__numero">2</span>
+        <span class="tarjeta__texto">En proceso de adopción</span>
+    </a>
+    <a class="tarjeta tarjeta--adoptado" href="animales.html?estado=ADOPTADO">
+        <span class="tarjeta__numero">2</span>
+        <span class="tarjeta__texto">Adoptados</span>
+    </a>
+    <a class="tarjeta tarjeta--pendiente" href="solicitudes.html?estado=PENDIENTE">
+        <span class="tarjeta__numero">2</span>
+        <span class="tarjeta__texto">Solicitudes pendientes</span>
+    </a>
+</section>
+
+<section class="accesos">
+    <a class="boton" href="animal-nuevo.html">+ Agregar animal</a>
+    <a class="boton boton--secundario" href="solicitud-nueva.html">+ Nueva solicitud</a>
+    <a class="boton boton--secundario" href="historial.html">Ver historial de adopciones</a>
+</section>
+</main>
+
+<footer class="pie">
+    Refugio "Patitas Traviesas" &middot; Sistema de gestión de adopciones &middot; Programación Web III
+</footer>
+</body>
+</html>

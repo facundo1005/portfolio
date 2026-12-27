@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Nueva solicitud | Patitas Traviesas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <script src="js/demo.js" defer></script>
+</head>
+<body>
+<div class="demo-aviso">
+    <span><strong>Demo visual estática</strong> · Los datos son de prueba y las acciones no se guardan.</span>
+    <a href="../../#projects">← Volver al portfolio</a>
+</div>
+<header class="barra">
+    <div class="barra__contenido">
+        <a class="marca" href="index.html">
+            <span class="marca__icono" aria-hidden="true">🐾</span>
+            <span>Patitas Traviesas</span>
+        </a>
+        <nav class="menu" aria-label="Menú principal">
+            <a href="index.html" class="">Inicio</a>
+            <a href="animales.html" class="">Animales</a>
+            <a href="solicitudes.html" class="activo">Solicitudes</a>
+            <a href="historial.html" class="">Historial</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+
+<div class="cabecera-pagina">
+    <h1>Nueva solicitud de adopción</h1>
+</div>
+
+<form class="formulario js-demo-form" method="post" action="#" novalidate>
+    <fieldset>
+        <legend>Animal</legend>
+        <div class="campo">
+            <label for="animalId">Animal a adoptar *</label>
+            <select id="animalId" name="animalId" required>
+                <option value="">-- Seleccione --</option>
+                <option value="4">
+                    Luna - Gato, 1 año
+                </option>
+                <option value="11">
+                    Manchita - Perro, 2 años
+                </option>
+                <option value="7">
+                    Negrita - Perro, 8 años
+                </option>
+                <option value="12">
+                    Nemo - Otro, 1 año
+                </option>
+                <option value="10">
+                    Pelusa - Gato, 4 años
+                </option>
+                <option value="3">
+                    Rocky - Perro, 5 años
+                </option>
+                <option value="5">
+                    Tambor - Conejo, 1 año
+                </option>
+                <option value="9">
+                    Toby - Perro, Menos de 1 año
+                </option>
+            </select>
+            <span class="campo__ayuda">Sólo se listan los animales disponibles.</span>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Datos del adoptante</legend>
+        <div class="fila">
+            <div class="campo">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" maxlength="60" required value="">
+            </div>
+            <div class="campo">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" maxlength="60" required value="">
+            </div>
+        </div>
+        <div class="fila">
+            <div class="campo">
+                <label for="documento">Documento (DNI) *</label>
+                <input type="text" id="documento" name="documento" maxlength="8" inputmode="numeric" required
+                       placeholder="Sin puntos" value="">
+            </div>
+            <div class="campo">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" maxlength="20" required
+                       placeholder="Ej: 11 4567-8901" value="">
+            </div>
+        </div>
+        <div class="campo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" rows="3" maxlength="500"></textarea>
+        </div>
+    </fieldset>
+
+    <p class="nota">* Campos obligatorios. Al registrar la solicitud, el animal pasa a "En proceso de adopción".</p>
+
+    <div class="formulario__acciones">
+        <button type="submit" class="boton">Registrar solicitud</button>
+        <a class="boton boton--secundario" href="solicitudes.html">Cancelar</a>
+    </div>
+</form>
+</main>
+
+<footer class="pie">
+    Refugio "Patitas Traviesas" &middot; Sistema de gestión de adopciones &middot; Programación Web III
+</footer>
+</body>
+</html>

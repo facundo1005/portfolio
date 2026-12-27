@@ -1,0 +1,29 @@
+import { useEffect, useState } from "react";
+
+/**
+ * Devuelve el id de la sección que ocupa la franja central del viewport.
+ * Usa IntersectionObserver (sin listeners de scroll ni re-renders por frame).
+ */
+export function useActiveSection(ids: readonly string[]) {
+  const [active, setActive] = useState(ids[0]);
+
+  useEffect(() => {
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setActive(visible.target.id);
+      },
+      // Franja del 10% en el centro de la pantalla
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [ids]);
+
+  return active;
+}

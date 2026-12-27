@@ -1,0 +1,386 @@
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+
+/*
+ * Tipografías principales servidas desde /public/fonts y precargadas en index.html
+ * (el título del Home es el elemento LCP). Solo el subconjunto latino: cubre todo
+ * el español. Licencias SIL OFL en public/fonts/LICENSE-*.txt.
+ */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-wdth.woff2) format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/geist-latin-wght.woff2) format("woff2-variations");
+}
+
+/* ================================================================
+   DESIGN TOKENS
+   Paleta: el naranja (#F47B20) es SOLO acento: pelota, estado activo, foco.
+   ================================================================ */
+@theme {
+  --color-ink: #101010;     /* fondo: negro profundo */
+  --color-court: #1c1c1c;   /* superficies: gris oscuro */
+  --color-chalk: #ffffff;   /* texto principal */
+  --color-mist: #bdbdbd;    /* texto secundario */
+  --color-ball: #f47b20;    /* acento */
+
+  --font-display: "Archivo Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Curvas (ver criterio de motion en el README) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:root {
+  --line: rgb(255 255 255 / 0.08);        /* líneas de cancha y bordes */
+  --line-strong: rgb(255 255 255 / 0.16);
+  --header-h: 4.5rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Secciones reciben foco programático al navegar: sin anillo visible */
+  section:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-ball);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ball);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ================================================================
+   UTILIDADES PROPIAS
+   ================================================================ */
+@utility font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 68%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Press sutil en todo lo clickeable */
+@utility pressable {
+  transition: transform 140ms var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ================================================================
+   HERO — momento protagonista (CSS puro: corre fuera del hilo principal)
+   Línea de tiempo (~1.45 s, no bloquea la interacción):
+     0    ms  líneas de cancha se dibujan
+     120  ms  nombre entra por máscara
+     320  ms  la pelota sale en parábola…
+     1270 ms  …y aterriza como el punto final del nombre
+     600+ ms  frase y ficha entran escalonadas
+   ================================================================ */
+.court-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: court-draw 1600ms var(--ease-in-out) 0ms both;
+}
+@keyframes court-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  /* espacio para descendentes / acentos sin cortar */
+  padding-block: 0.04em;
+  margin-block: -0.04em;
+}
+.reveal-line {
+  display: block;
+  animation: reveal-line 950ms var(--ease-out) var(--delay, 120ms) both;
+}
+@keyframes reveal-line {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 700ms var(--ease-out) var(--delay, 600ms) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pelota: tres capas → X lineal + Y con gravedad = parábola real */
+.ball-x {
+  display: inline-block;
+  animation: ball-x 950ms linear 320ms both;
+}
+.ball-y {
+  display: inline-block;
+  animation: ball-y 950ms 320ms both;
+}
+.ball-squash {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  /* `forwards`: el aplastamiento solo existe al aterrizar, no durante el vuelo */
+  animation: ball-squash 260ms var(--ease-out) 1270ms forwards;
+}
+.ball-ring {
+  opacity: 0;
+  animation: ball-ring 700ms var(--ease-out) 1270ms forwards;
+}
+@keyframes ball-x {
+  from {
+    transform: translateX(-62vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ball-y {
+  0% {
+    opacity: 0;
+    transform: translateY(38vh);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); /* sube desacelerando */
+  }
+  8% {
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(-26vh);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); /* cae acelerando */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ball-squash {
+  0% {
+    transform: scale(1.18, 0.78);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes ball-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* Regla editorial que se dibuja de izquierda a derecha */
+.draw-x {
+  transform-origin: left center;
+  animation: draw-x 1200ms var(--ease-in-out) var(--delay, 250ms) both;
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Marcas de posición sobre la cancha: aparecen cuando la cancha terminó de dibujarse */
+.play-diagram {
+  animation: fade-in 900ms var(--ease-soft) 1500ms both;
+}
+
+/* Movimiento reducido: menos movimiento, no cero → fades cortos */
+@media (prefers-reduced-motion: reduce) {
+  .court-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .reveal-line,
+  .fade-up,
+  .ball-x,
+  .ball-y,
+  .draw-x {
+    animation: fade-in 200ms var(--ease-soft) both;
+  }
+  .ball-squash,
+  .ball-ring {
+    animation: none;
+  }
+  .ball-ring {
+    opacity: 0;
+  }
+}
+
+/* ================================================================
+   TEXTURA DE GRANO
+   Ruido SVG estático (sin animación) en una capa fija: costo de pintura mínimo.
+   ================================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================================================================
+   MICROINTERACCIONES
+   ================================================================ */
+
+/* Subrayado que se dibuja al hover/foco y se retira hacia la derecha */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.2em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 320ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Variante para usar dentro de un .group (el subrayado reacciona al contenedor) */
+@utility group-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.12em;
+    height: 2px;
+    background: var(--color-ball);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 380ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    :where(.group):hover &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+  :where(.group):focus-visible &::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/*
+ * Spotlight: un brillo muy tenue sigue al cursor dentro de la tarjeta.
+ * JS solo escribe --mx/--my en el elemento (sin re-render de React).
+ */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.06),
+      transparent 70%
+    );
+    transition: opacity 300ms var(--ease-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

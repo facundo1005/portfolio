@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Animales | Patitas Traviesas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <script src="js/demo.js" defer></script>
+</head>
+<body>
+<div class="demo-aviso">
+    <span><strong>Demo visual estática</strong> · Los datos son de prueba y las acciones no se guardan.</span>
+    <a href="../../#projects">← Volver al portfolio</a>
+</div>
+<header class="barra">
+    <div class="barra__contenido">
+        <a class="marca" href="index.html">
+            <span class="marca__icono" aria-hidden="true">🐾</span>
+            <span>Patitas Traviesas</span>
+        </a>
+        <nav class="menu" aria-label="Menú principal">
+            <a href="index.html" class="">Inicio</a>
+            <a href="animales.html" class="activo">Animales</a>
+            <a href="solicitudes.html" class="">Solicitudes</a>
+            <a href="historial.html" class="">Historial</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+
+<div class="cabecera-pagina">
+    <h1>Animales</h1>
+    <a class="boton" href="animal-nuevo.html">+ Agregar animal</a>
+</div>
+
+<form class="filtros js-filtros" method="get" action="animales.html">
+    <div class="campo">
+        <label for="f-especie">Especie</label>
+        <select id="f-especie" name="especie">
+            <option value="">Todas</option>
+            <option value="4">Ave</option>
+            <option value="3">Conejo</option>
+            <option value="2">Gato</option>
+            <option value="5">Otro</option>
+            <option value="1">Perro</option>
+        </select>
+    </div>
+    <div class="campo">
+        <label for="f-estado">Estado</label>
+        <select id="f-estado" name="estado">
+            <option value="">Todos</option>
+            <option value="DISPONIBLE">Disponible</option>
+            <option value="EN_PROCESO">En proceso de adopción</option>
+            <option value="ADOPTADO">Adoptado</option>
+        </select>
+    </div>
+    <div class="filtros__acciones">
+        <button type="submit" class="boton">Filtrar</button>
+        <a class="boton boton--secundario" href="animales.html">Limpiar</a>
+    </div>
+</form>
+
+<p class="vacio js-vacio" hidden>No hay animales que coincidan con los filtros seleccionados.</p>
+<div class="js-resultados">
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Especie</th>
+                    <th>Edad</th>
+                    <th>Estado</th>
+                    <th class="tabla__acciones">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr data-especie="1" data-estado="ADOPTADO">
+                        <td>1</td>
+                        <td><strong>Firulais</strong></td>
+                        <td>Perro</td>
+                        <td>3 años</td>
+                        <td>
+                            <span class="estado estado--adoptado">Adoptado</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=1">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-1.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Firulais?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="2" data-estado="EN_PROCESO">
+                        <td>8</td>
+                        <td><strong>Garfield</strong></td>
+                        <td>Gato</td>
+                        <td>6 años</td>
+                        <td>
+                            <span class="estado estado--en_proceso">En proceso de adopción</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=8">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-8.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Garfield?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="2" data-estado="DISPONIBLE">
+                        <td>4</td>
+                        <td><strong>Luna</strong></td>
+                        <td>Gato</td>
+                        <td>1 año</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=4">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=4">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-4.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Luna?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="1" data-estado="DISPONIBLE">
+                        <td>11</td>
+                        <td><strong>Manchita</strong></td>
+                        <td>Perro</td>
+                        <td>2 años</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=11">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=11">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-11.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Manchita?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="2" data-estado="EN_PROCESO">
+                        <td>2</td>
+                        <td><strong>Michi</strong></td>
+                        <td>Gato</td>
+                        <td>2 años</td>
+                        <td>
+                            <span class="estado estado--en_proceso">En proceso de adopción</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=2">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-2.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Michi?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="1" data-estado="DISPONIBLE">
+                        <td>7</td>
+                        <td><strong>Negrita</strong></td>
+                        <td>Perro</td>
+                        <td>8 años</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=7">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=7">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-7.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Negrita?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="5" data-estado="DISPONIBLE">
+                        <td>12</td>
+                        <td><strong>Nemo</strong></td>
+                        <td>Otro</td>
+                        <td>1 año</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=12">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=12">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-12.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Nemo?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="2" data-estado="DISPONIBLE">
+                        <td>10</td>
+                        <td><strong>Pelusa</strong></td>
+                        <td>Gato</td>
+                        <td>4 años</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=10">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=10">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-10.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Pelusa?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="4" data-estado="ADOPTADO">
+                        <td>6</td>
+                        <td><strong>Piolín</strong></td>
+                        <td>Ave</td>
+                        <td>2 años</td>
+                        <td>
+                            <span class="estado estado--adoptado">Adoptado</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=6">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-6.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Piolín?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="1" data-estado="DISPONIBLE">
+                        <td>3</td>
+                        <td><strong>Rocky</strong></td>
+                        <td>Perro</td>
+                        <td>5 años</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=3">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=3">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-3.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Rocky?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="3" data-estado="DISPONIBLE">
+                        <td>5</td>
+                        <td><strong>Tambor</strong></td>
+                        <td>Conejo</td>
+                        <td>1 año</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=5">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=5">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-5.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Tambor?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr data-especie="1" data-estado="DISPONIBLE">
+                        <td>9</td>
+                        <td><strong>Toby</strong></td>
+                        <td>Perro</td>
+                        <td>Menos de 1 año</td>
+                        <td>
+                            <span class="estado estado--disponible">Disponible</span>
+                        </td>
+                        <td class="tabla__acciones">
+                            <a class="boton boton--chico" href="solicitud-nueva.html?animal=9">Solicitar adopción</a>
+                            <a class="boton boton--chico boton--secundario" href="solicitudes.html?animal=9">Solicitudes</a>
+                            <a class="boton boton--chico boton--secundario" href="animal-editar-9.html">Editar</a>
+                            <form class="en-linea js-confirmar" method="post" action="#"
+                                  data-confirmar="¿Seguro que desea eliminar a Toby?">
+                                <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="nota">Total: <span class="js-total">12</span> animal(es).
+            Sólo se pueden eliminar animales sin solicitudes de adopción registradas.</p>
+</div>
+</main>
+
+<footer class="pie">
+    Refugio "Patitas Traviesas" &middot; Sistema de gestión de adopciones &middot; Programación Web III
+</footer>
+</body>
+</html>

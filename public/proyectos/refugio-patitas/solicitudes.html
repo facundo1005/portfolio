@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Solicitudes de adopción | Patitas Traviesas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <script src="js/demo.js" defer></script>
+</head>
+<body>
+<div class="demo-aviso">
+    <span><strong>Demo visual estática</strong> · Los datos son de prueba y las acciones no se guardan.</span>
+    <a href="../../#projects">← Volver al portfolio</a>
+</div>
+<header class="barra">
+    <div class="barra__contenido">
+        <a class="marca" href="index.html">
+            <span class="marca__icono" aria-hidden="true">🐾</span>
+            <span>Patitas Traviesas</span>
+        </a>
+        <nav class="menu" aria-label="Menú principal">
+            <a href="index.html" class="">Inicio</a>
+            <a href="animales.html" class="">Animales</a>
+            <a href="solicitudes.html" class="activo">Solicitudes</a>
+            <a href="historial.html" class="">Historial</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+
+<div class="cabecera-pagina">
+    <h1>Solicitudes de adopción</h1>
+    <a class="boton" href="solicitud-nueva.html">+ Nueva solicitud</a>
+</div>
+
+<form class="filtros js-filtros" method="get" action="solicitudes.html">
+    <div class="campo">
+        <label for="f-estado">Estado</label>
+        <select id="f-estado" name="estado">
+            <option value="">Todos</option>
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="APROBADA">Aprobada</option>
+            <option value="RECHAZADA">Rechazada</option>
+        </select>
+    </div>
+    <div class="campo">
+        <label for="f-animal">Animal</label>
+        <select id="f-animal" name="animal">
+            <option value="">Todos</option>
+            <option value="1">Firulais (Perro)</option>
+            <option value="8">Garfield (Gato)</option>
+            <option value="4">Luna (Gato)</option>
+            <option value="11">Manchita (Perro)</option>
+            <option value="2">Michi (Gato)</option>
+            <option value="7">Negrita (Perro)</option>
+            <option value="12">Nemo (Otro)</option>
+            <option value="10">Pelusa (Gato)</option>
+            <option value="6">Piolín (Ave)</option>
+            <option value="3">Rocky (Perro)</option>
+            <option value="5">Tambor (Conejo)</option>
+            <option value="9">Toby (Perro)</option>
+        </select>
+    </div>
+    <div class="campo">
+        <label for="f-documento">Documento del adoptante</label>
+        <input type="text" id="f-documento" name="documento" maxlength="8" inputmode="numeric"
+               placeholder="Ej: 30111222" value="">
+    </div>
+    <div class="filtros__acciones">
+        <button type="submit" class="boton">Filtrar</button>
+        <a class="boton boton--secundario" href="solicitudes.html">Limpiar</a>
+    </div>
+</form>
+
+<p class="vacio js-vacio" hidden>No hay solicitudes que coincidan con los filtros seleccionados.</p>
+<div class="js-resultados">
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Animal</th>
+                    <th>Adoptante</th>
+                    <th>Documento</th>
+                    <th>Teléfono</th>
+                    <th>Observaciones</th>
+                    <th>Estado</th>
+                    <th class="tabla__acciones">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr data-estado="PENDIENTE" data-animal="8" data-documento="38765432">
+                        <td>5</td>
+                        <td class="sin-corte">01/11/2026 14:30</td>
+                        <td>
+                            <strong>Garfield</strong>
+                            <span class="texto-suave">(Gato)</span>
+                        </td>
+                        <td>Fernández, Lucía</td>
+                        <td>38765432</td>
+                        <td class="sin-corte">+54 9 11 6000-1111</td>
+                        <td class="observaciones">-</td>
+                        <td>
+                            <span class="estado estado--pendiente">Pendiente</span>
+                        </td>
+                        <td class="tabla__acciones">
+                                <form class="en-linea js-confirmar" method="post" action="#"
+                                      data-confirmar="¿Aprobar la solicitud? Garfield quedará marcado como adoptado.">
+                                    <button type="submit" class="boton boton--chico boton--exito">Aprobar</button>
+                                </form>
+                                <form class="en-linea js-confirmar" method="post" action="#"
+                                      data-confirmar="¿Rechazar la solicitud? Garfield volverá a estar disponible.">
+                                    <button type="submit" class="boton boton--chico boton--secundario">Rechazar</button>
+                                </form>
+                                <form class="en-linea js-confirmar" method="post" action="#"
+                                      data-confirmar="¿Eliminar la solicitud? Garfield volverá a estar disponible.">
+                                    <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                                </form>
+                        </td>
+                    </tr>
+                    <tr data-estado="PENDIENTE" data-animal="2" data-documento="40123456">
+                        <td>4</td>
+                        <td class="sin-corte">28/10/2026 09:05</td>
+                        <td>
+                            <strong>Michi</strong>
+                            <span class="texto-suave">(Gato)</span>
+                        </td>
+                        <td>Martínez, Ana</td>
+                        <td>40123456</td>
+                        <td class="sin-corte">11 3333-2222</td>
+                        <td class="observaciones">Ya tiene otro gato castrado.</td>
+                        <td>
+                            <span class="estado estado--pendiente">Pendiente</span>
+                        </td>
+                        <td class="tabla__acciones">
+                                <form class="en-linea js-confirmar" method="post" action="#"
+                                      data-confirmar="¿Aprobar la solicitud? Michi quedará marcado como adoptado.">
+                                    <button type="submit" class="boton boton--chico boton--exito">Aprobar</button>
+                                </form>
+                                <form class="en-linea js-confirmar" method="post" action="#"
+                                      data-confirmar="¿Rechazar la solicitud? Michi volverá a estar disponible.">
+                                    <button type="submit" class="boton boton--chico boton--secundario">Rechazar</button>
+                                </form>
+                                <form class="en-linea js-confirmar" method="post" action="#"
+                                      data-confirmar="¿Eliminar la solicitud? Michi volverá a estar disponible.">
+                                    <button type="submit" class="boton boton--chico boton--peligro">Eliminar</button>
+                                </form>
+                        </td>
+                    </tr>
+                    <tr data-estado="RECHAZADA" data-animal="3" data-documento="33222111">
+                        <td>6</td>
+                        <td class="sin-corte">15/10/2026 17:45</td>
+                        <td>
+                            <strong>Rocky</strong>
+                            <span class="texto-suave">(Perro)</span>
+                        </td>
+                        <td>Sánchez, Pedro</td>
+                        <td>33222111</td>
+                        <td class="sin-corte">223 444-5566</td>
+                        <td class="observaciones">No respondió las llamadas.</td>
+                        <td>
+                            <span class="estado estado--rechazada">Rechazada</span>
+                                <span class="texto-suave bloque">17/10/2026 10:00</span>
+                        </td>
+                        <td class="tabla__acciones"><span class="texto-suave">Sin acciones</span>
+                        </td>
+                    </tr>
+                    <tr data-estado="APROBADA" data-animal="6" data-documento="35444555">
+                        <td>3</td>
+                        <td class="sin-corte">01/10/2026 11:00</td>
+                        <td>
+                            <strong>Piolín</strong>
+                            <span class="texto-suave">(Ave)</span>
+                        </td>
+                        <td>Pérez, Juan</td>
+                        <td>35444555</td>
+                        <td class="sin-corte">351 456-7788</td>
+                        <td class="observaciones">-</td>
+                        <td>
+                            <span class="estado estado--aprobada">Aprobada</span>
+                                <span class="texto-suave bloque">03/10/2026 18:20</span>
+                        </td>
+                        <td class="tabla__acciones"><span class="texto-suave">Sin acciones</span>
+                        </td>
+                    </tr>
+                    <tr data-estado="APROBADA" data-animal="1" data-documento="28999888">
+                        <td>2</td>
+                        <td class="sin-corte">10/09/2026 16:40</td>
+                        <td>
+                            <strong>Firulais</strong>
+                            <span class="texto-suave">(Perro)</span>
+                        </td>
+                        <td>López, María</td>
+                        <td>28999888</td>
+                        <td class="sin-corte">11 5555-1234</td>
+                        <td class="observaciones">Casa con patio grande.</td>
+                        <td>
+                            <span class="estado estado--aprobada">Aprobada</span>
+                                <span class="texto-suave bloque">14/09/2026 09:30</span>
+                        </td>
+                        <td class="tabla__acciones"><span class="texto-suave">Sin acciones</span>
+                        </td>
+                    </tr>
+                    <tr data-estado="RECHAZADA" data-animal="1" data-documento="30111222">
+                        <td>1</td>
+                        <td class="sin-corte">02/09/2026 10:15</td>
+                        <td>
+                            <strong>Firulais</strong>
+                            <span class="texto-suave">(Perro)</span>
+                        </td>
+                        <td>Gómez, Carlos</td>
+                        <td>30111222</td>
+                        <td class="sin-corte">11 4567-8901</td>
+                        <td class="observaciones">Vive en departamento chico.</td>
+                        <td>
+                            <span class="estado estado--rechazada">Rechazada</span>
+                                <span class="texto-suave bloque">05/09/2026 12:00</span>
+                        </td>
+                        <td class="tabla__acciones"><span class="texto-suave">Sin acciones</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="nota">Total: <span class="js-total">6</span> solicitud(es).
+            Sólo las solicitudes pendientes pueden aprobarse, rechazarse o eliminarse.</p>
+</div>
+</main>
+
+<footer class="pie">
+    Refugio "Patitas Traviesas" &middot; Sistema de gestión de adopciones &middot; Programación Web III
+</footer>
+</body>
+</html>

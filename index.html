@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>Facundo Martinez — Front-End Developer</title>
+    <meta
+      name="description"
+      content="Portfolio de Facundo Martinez, Front-End Developer de Paraná, Entre Ríos. Estudiante de la Tecnicatura en Informática Aplicada al Diseño Multimedia y de Sitios Web (UNL)."
+    />
+    <meta name="author" content="Facundo Martinez" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Tipografías críticas: el título del Home es el elemento LCP -->
+    <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!--
+      Open Graph / Twitter: vista previa al compartir el link.
+      VITE_SITE_URL (archivo .env) debe ser el dominio final al publicar, para que
+      las redes reciban la URL absoluta de la imagen.
+    -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Facundo Martinez" />
+    <meta property="og:title" content="Facundo Martinez — Front-End Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio personal: historia, formación, skills, proyectos y contacto."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Facundo Martinez — Front-End Developer" />
+    <meta property="profile:first_name" content="Facundo" />
+    <meta property="profile:last_name" content="Martinez" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Facundo Martinez — Front-End Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio personal: historia, formación, skills, proyectos y contacto."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+
+    <!-- Datos estructurados (Schema.org): solo datos provistos por el usuario -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Facundo Martinez",
+        "jobTitle": "Front-End Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Paraná",
+          "addressRegion": "Entre Ríos",
+          "addressCountry": "AR"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Nacional del Litoral"
+        },
+        "knowsAbout": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "React",
+          "Tailwind CSS",
+          "Bootstrap",
+          "Git",
+          "Responsive Design",
+          "UI/UX"
+        ],
+        "sameAs": ["https://www.linkedin.com/in/facundo-martinez-9ba7b8433/"]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui, sans-serif; color: #fff; background: #101010">
+        Facundo Martinez — Front-End Developer. Este sitio necesita JavaScript para mostrarse.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

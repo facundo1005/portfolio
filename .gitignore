@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+# Configuración local del entorno (no es parte del sitio)
+.claude/

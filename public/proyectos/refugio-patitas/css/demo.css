@@ -1,0 +1,24 @@
+/* Barra superior que identifica la demo y vuelve al portfolio (no es parte del proyecto original) */
+.demo-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem 1.25rem;
+  background: #101010;
+  color: #bdbdbd;
+  font: 0.8125rem/1.4 "Segoe UI", Roboto, Arial, sans-serif;
+}
+.demo-aviso strong {
+  color: #ffffff;
+}
+.demo-aviso a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: #f47b20;
+  text-underline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
