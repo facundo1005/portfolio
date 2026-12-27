@@ -108,6 +108,8 @@ export type Project = {
   tech: string[];
   demo?: string;
   repo?: string;
+  /** Captura del proyecto (1600×1000, en public/images/projects). Opcional. */
+  image?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -121,6 +123,10 @@ export const projects: Project[] = [
     // Demo visual estática (public/proyectos/refugio-patitas): la app real necesita GlassFish + MySQL.
     demo: "proyectos/refugio-patitas/index.html",
     repo: "https://github.com/facundo1005/refugio-patitas",
+    image: {
+      src: "/images/projects/refugio-patitas.jpg",
+      alt: "Pantalla de Animales de Refugio Patitas Traviesas: listado con filtros por especie y estado y acciones por animal",
+    },
   },
 ];
 
@@ -140,6 +146,11 @@ export const contact = {
       label: "LinkedIn",
       handle: "/in/facundo-martinez-9ba7b8433",
       href: "https://www.linkedin.com/in/facundo-martinez-9ba7b8433/",
+    },
+    {
+      label: "GitHub",
+      handle: "/facundo1005",
+      href: "https://github.com/facundo1005",
     },
   ],
 };
