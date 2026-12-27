@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { contact, sections } from "../content/site";
 import { SectionShell } from "../components/layout/SectionShell";
 import { Reveal, Stagger, StaggerItem } from "../components/motion/Reveal";
@@ -8,9 +7,9 @@ const section = sections.find((s) => s.id === "contact")!;
 
 /**
  * CONTACT
- * Cierre con composición tipográfica: cada medio (Gmail, LinkedIn) en grande,
+ * Cierre con composición tipográfica: cada medio (Gmail, LinkedIn, GitHub) en grande,
  * con subrayado naranja que se dibuja y flecha que se desplaza al hover.
- * El dato (email, perfil) va en chico. Debajo, botón para copiar el email.
+ * El dato (email, perfil) va en chico.
  */
 export function Contact() {
   return (
@@ -33,10 +32,6 @@ export function Contact() {
           </StaggerItem>
         ))}
       </Stagger>
-
-      <Reveal className="mt-8">
-        <CopyButton text={contact.email} />
-      </Reveal>
     </SectionShell>
   );
 }
@@ -59,44 +54,5 @@ function ContactRow({ label, value, href }: { label: string; value: string; href
       </span>
       <Arrow className="mb-[0.6em] ml-auto size-6 text-white/45 transition-[color] group-hover:text-ball md:size-8" />
     </a>
-  );
-}
-
-/** Copia el email al portapapeles y confirma con un cambio de texto breve. */
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Sin permiso de portapapeles: el link mailto sigue disponible.
-    }
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      className="pressable label-mono inline-flex h-10 items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 text-chalk transition-colors duration-150 hover:border-white/40"
-    >
-      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" aria-hidden="true">
-        {copied ? (
-          <path d="m3 8.5 3 3 7-7" stroke="currentColor" strokeWidth="1.6" />
-        ) : (
-          <>
-            <rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-            <path d="M11 3H4.5A1.5 1.5 0 0 0 3 4.5V11" stroke="currentColor" strokeWidth="1.3" />
-          </>
-        )}
-      </svg>
-      <span aria-live="polite">{copied ? "Copiado" : "Copiar email"}</span>
-    </button>
   );
 }
