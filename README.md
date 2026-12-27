@@ -2,7 +2,7 @@
 
 **🔗 [facundo-martinez.vercel.app](https://facundo-martinez.vercel.app)**
 
-[![Vista previa del portfolio de Facundo Martinez](public/og-image.png)](https://facundo-martinez.vercel.app)
+[![Vista previa del portfolio de Facundo Martinez](public/og-image-v2.png)](https://facundo-martinez.vercel.app)
 
 Portfolio personal de **Facundo Martinez**, Front-End Developer y estudiante de la Tecnicatura Universitaria en Informática Aplicada al Diseño Multimedia y de Sitios Web (UNL).
 
@@ -90,7 +90,7 @@ src/
 public/
 ├── fonts/                   ← tipografías y sus licencias
 ├── proyectos/               ← demos estáticas de proyectos
-└── og-image.png             ← imagen para redes sociales
+└── og-image-v2.png          ← imagen para redes sociales
 ```
 
 Para actualizar textos, sumar un proyecto o cambiar los datos de contacto alcanza con editar `src/content/site.ts`.
