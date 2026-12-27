@@ -120,6 +120,7 @@ export const projects: Project[] = [
     tech: ["Java 17", "Jakarta MVC", "JSP", "MySQL", "JDBC", "HTML + CSS"],
     // Demo visual estática (public/proyectos/refugio-patitas): la app real necesita GlassFish + MySQL.
     demo: "proyectos/refugio-patitas/index.html",
+    repo: "https://github.com/facundo1005/refugio-patitas",
   },
 ];
 
