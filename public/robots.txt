@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /proyectos/
 
-# Al publicar, agregar la línea del sitemap con el dominio final, por ejemplo:
-# Sitemap: https://tudominio.com/sitemap.xml
+Sitemap: https://facundo-martinez.vercel.app/sitemap.xml
