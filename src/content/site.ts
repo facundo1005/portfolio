@@ -36,6 +36,8 @@ export const fullName = `${profile.firstName} ${profile.lastName}`;
 export const education = {
   degree: DEGREE,
   institution: "Universidad Nacional del Litoral (UNL)",
+  /** Año de ingreso a la carrera (dato del usuario). */
+  start: "2023",
   /** Estado de la carrera (el usuario prefiere "En curso"). */
   status: "En curso",
 };

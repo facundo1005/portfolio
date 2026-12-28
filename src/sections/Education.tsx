@@ -10,7 +10,7 @@ const section = sections.find((s) => s.id === "education")!;
  * EDUCATION — timeline vertical.
  * La línea se dibuja (scaleY) al entrar en viewport y se desvanece hacia abajo:
  * la formación continúa. El estado ("En curso") ocupa el lugar de la fecha
- * porque el usuario eligió no mostrar años de cursada.
+ * junto al año de ingreso (2023).
  * Para sumar otra etapa (secundario, cursos), agregá otro <TimelineItem>.
  */
 export function Education() {
@@ -45,8 +45,13 @@ export function Education() {
               <span className="size-[7px] rounded-full bg-ball" />
             </motion.span>
 
-            <Reveal as="p" delay={0.35} className="label-mono text-chalk">
-              {education.status}
+            <Reveal as="p" delay={0.35} className="label-mono flex items-center gap-3 text-chalk">
+              <span className="tabular-nums">
+                <span className="sr-only">Desde </span>
+                {education.start}
+              </span>
+              <span aria-hidden="true" className="h-px w-6 bg-[var(--line-strong)]" />
+              <span>{education.status}</span>
             </Reveal>
             <Reveal delay={0.45}>
               <h3 className="font-condensed mt-5 max-w-[22ch] text-[clamp(2rem,4.4vw,3.75rem)] leading-[0.95] text-balance uppercase">
