@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#101010" />
+    <title>Página no encontrada — Facundo Martinez</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Página 404 independiente: misma paleta y tipografías que el portfolio. */
+      @font-face {
+        font-family: "Archivo Variable";
+        font-display: swap;
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        src: url(/fonts/archivo-latin-wdth.woff2) format("woff2-variations");
+      }
+      @font-face {
+        font-family: "Geist Variable";
+        font-display: swap;
+        font-weight: 100 900;
+        src: url(/fonts/geist-latin-wght.woff2) format("woff2-variations");
+      }
+      :root {
+        color-scheme: dark;
+        --ink: #101010;
+        --chalk: #ffffff;
+        --mist: #bdbdbd;
+        --ball: #f47b20;
+        --line: rgb(255 255 255 / 0.16);
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--chalk); }
+      body {
+        font-family: "Geist Variable", system-ui, sans-serif;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .court {
+        position: fixed;
+        right: -18%;
+        top: -10%;
+        width: min(110vw, 900px);
+        color: rgb(255 255 255 / 0.07);
+        pointer-events: none;
+      }
+      header, main, footer { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: 20px; }
+      @media (min-width: 768px) { header, main, footer { padding-inline: 40px; } }
+      header { height: 4.5rem; display: flex; align-items: center; }
+      .logo {
+        font-family: "Archivo Variable", "Arial Narrow", sans-serif;
+        font-stretch: 68%;
+        font-weight: 800;
+        font-size: 1.4rem;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--chalk);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 0.12em;
+      }
+      .dot { display: inline-block; width: 0.24em; height: 0.24em; border-radius: 50%; background: var(--ball); margin-bottom: 0.12em; }
+      main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 3rem; }
+      .label {
+        font: 500 0.75rem/1 ui-monospace, "SFMono-Regular", monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mist);
+      }
+      h1 {
+        margin: 1.5rem 0 0;
+        font-family: "Archivo Variable", "Arial Narrow", sans-serif;
+        font-stretch: 68%;
+        font-weight: 800;
+        font-size: clamp(7rem, 34vw, 22rem);
+        line-height: 0.8;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: flex-end;
+      }
+      h1 .dot { width: 0.13em; height: 0.13em; margin: 0 0 0.05em 0.03em; }
+      p.msg { margin: 2rem 0 0; max-width: 36ch; font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.45; color: rgb(255 255 255 / 0.9); }
+      .btn {
+        margin-top: 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        height: 3rem;
+        padding: 0 1.25rem 0 0.5rem;
+        border-radius: 999px;
+        background: var(--chalk);
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: none;
+        align-self: flex-start;
+        transition: transform 140ms var(--ease-out);
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn .icon {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--chalk);
+        transition: background-color 200ms ease;
+      }
+      @media (hover: hover) { .btn:hover .icon { background: var(--ball); } }
+      :focus-visible { outline: 2px solid var(--ball); outline-offset: 3px; }
+      footer { border-top: 1px solid var(--line); padding-block: 2rem; }
+      footer .label { color: rgb(255 255 255 / 0.55); }
+    </style>
+  </head>
+  <body>
+    <svg class="court" viewBox="-2 -2 504 474" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+      <path d="M0 0H500V470H0Z" />
+      <path d="M170 0V190H330V0" />
+      <path d="M190 190A60 60 0 0 1 310 190" />
+      <path d="M190 190A60 60 0 0 0 310 190" />
+      <path d="M30 0V142A237.5 237.5 0 0 0 470 142V0" />
+      <path d="M210 40V52.5A40 40 0 0 0 290 52.5V40" />
+      <path d="M190 470A60 60 0 0 1 310 470" />
+      <path d="M220 40H280" />
+      <circle cx="250" cy="52.5" r="7.5" />
+    </svg>
+
+    <header>
+      <a class="logo" href="/" aria-label="Facundo Martinez: volver al inicio">Facundo Martinez<span class="dot"></span></a>
+    </header>
+
+    <main>
+      <p class="label">Error 404</p>
+      <h1>404<span class="dot" aria-hidden="true"></span></h1>
+      <p class="msg">La página que buscás no existe o cambió de dirección.</p>
+      <a class="btn" href="/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <path d="M14 8H2m0 0 5-5M2 8l5 5" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </span>
+        Volver al inicio
+      </a>
+    </main>
+
+    <footer>
+      <span class="label">Portfolio personal</span>
+    </footer>
+  </body>
+</html>

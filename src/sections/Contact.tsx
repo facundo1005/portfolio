@@ -2,6 +2,7 @@ import { contact, sections } from "../content/site";
 import { SectionShell } from "../components/layout/SectionShell";
 import { Reveal, Stagger, StaggerItem } from "../components/motion/Reveal";
 import { Arrow } from "../components/ui/Arrow";
+import { useEmailHref } from "../hooks/useEmailHref";
 
 const section = sections.find((s) => s.id === "contact")!;
 
@@ -12,6 +13,8 @@ const section = sections.find((s) => s.id === "contact")!;
  * El dato (email, perfil) va en chico.
  */
 export function Contact() {
+  const emailHref = useEmailHref();
+
   return (
     <SectionShell section={section}>
       <Reveal
@@ -24,7 +27,7 @@ export function Contact() {
       {/* Medios de contacto: composición tipográfica de cierre */}
       <Stagger as="ul" className="mt-12 border-t border-[var(--line-strong)] md:mt-16">
         <StaggerItem as="li" className="border-b border-[var(--line)]">
-          <ContactRow label="Gmail" value={contact.email} href={contact.gmailCompose} />
+          <ContactRow label="Gmail" value={contact.email} href={emailHref} />
         </StaggerItem>
         {contact.links.map((link) => (
           <StaggerItem key={link.label} as="li" className="border-b border-[var(--line)]">
@@ -36,14 +39,17 @@ export function Contact() {
   );
 }
 
-/** Fila de contacto: nombre del medio en grande, dato en chico y flecha. Abre en pestaña nueva. */
+/**
+ * Fila de contacto: nombre del medio en grande, dato en chico y flecha.
+ * Los links web abren en pestaña nueva; `mailto:` abre la app de correo.
+ */
 function ContactRow({ label, value, href }: { label: string; value: string; href: string }) {
+  const external = href.startsWith("http");
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${label}: ${value} (se abre en una pestaña nueva)`}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      aria-label={`${label}: ${value}${external ? " (se abre en una pestaña nueva)" : ""}`}
       className="group flex flex-wrap items-end gap-x-8 gap-y-2 py-6 md:flex-nowrap md:py-8"
     >
       <span className="font-condensed group-underline text-[clamp(3rem,9vw,7.5rem)] leading-[0.85] uppercase transition-transform duration-300 ease-[var(--ease-out)] md:group-hover:translate-x-2">

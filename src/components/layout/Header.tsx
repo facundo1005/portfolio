@@ -89,6 +89,7 @@ export const Header = forwardRef<HTMLButtonElement, HeaderProps>(function Header
       {/* Progreso de scroll en pantallas sin riel lateral */}
       <motion.span
         aria-hidden="true"
+        data-progress=""
         style={{ scaleX: progress }}
         className="absolute inset-x-0 bottom-0 h-px origin-left bg-chalk/60 lg:hidden"
       />

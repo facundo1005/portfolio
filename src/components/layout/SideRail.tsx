@@ -26,6 +26,7 @@ export function SideRail({ active }: { active: SectionId }) {
         />
         <motion.span
           aria-hidden="true"
+          data-progress=""
           style={{ scaleY: progress }}
           className="absolute top-0 right-[4.5px] h-full w-px origin-top bg-chalk/70"
         />

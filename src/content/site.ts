@@ -141,6 +141,8 @@ export const contact = {
   gmailCompose:
     "https://mail.google.com/mail/?view=cm&fs=1&to=fm472760@gmail.com&su=" +
     encodeURIComponent("Contacto desde tu portfolio"),
+  /** En celulares se usa este: abre la app de correo del teléfono. */
+  mailto: "mailto:fm472760@gmail.com?subject=" + encodeURIComponent("Contacto desde tu portfolio"),
   links: [
     {
       label: "LinkedIn",

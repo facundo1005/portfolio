@@ -86,10 +86,13 @@
     </script>
   </head>
   <body>
+    <!-- Sin JavaScript: el contenido prerenderizado se muestra en su estado final, sin animaciones -->
     <noscript>
-      <p style="padding: 2rem; font-family: system-ui, sans-serif; color: #fff; background: #101010">
-        Facundo Martinez — Front-End Developer. Este sitio necesita JavaScript para mostrarse.
-      </p>
+      <style>
+        #root [style*="opacity:0"] { opacity: 1 !important; }
+        #root [style*="transform:"] { transform: none !important; }
+        #root [data-progress] { display: none !important; }
+      </style>
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

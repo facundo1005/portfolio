@@ -48,7 +48,9 @@ export function MaskReveal({
   delay?: number;
 }) {
   return (
-    <span className={`block overflow-hidden pb-[0.06em] -mb-[0.06em] ${className}`}>
+    // Padding superior + margen negativo: deja lugar a las tildes de las mayúsculas
+    // (Í, Ó) dentro de la máscara sin mover el título de su posición.
+    <span className={`block overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.06em] -mb-[0.06em] ${className}`}>
       <motion.span
         className="block"
         initial={{ y: "105%" }}
