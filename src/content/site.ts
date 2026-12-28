@@ -162,12 +162,12 @@ export const contact = {
  *             El recorrido avanza como una jugada: del círculo central hacia el aro.
  */
 export const sections = [
-  { id: "home", number: "00", label: "Home", spot: { x: 250, y: 440 } },
-  { id: "about", number: "01", label: "About me", spot: { x: 250, y: 300 } },
-  { id: "education", number: "02", label: "Education", spot: { x: 92, y: 225 } },
-  { id: "skills", number: "03", label: "Skills", spot: { x: 408, y: 225 } },
-  { id: "projects", number: "04", label: "Projects", spot: { x: 250, y: 190 } },
-  { id: "contact", number: "05", label: "Contact", spot: { x: 250, y: 52 } },
+  { id: "home", number: "00", label: "Inicio", spot: { x: 250, y: 440 } },
+  { id: "about", number: "01", label: "Sobre mí", spot: { x: 250, y: 300 } },
+  { id: "education", number: "02", label: "Formación", spot: { x: 92, y: 225 } },
+  { id: "skills", number: "03", label: "Habilidades", spot: { x: 408, y: 225 } },
+  { id: "projects", number: "04", label: "Proyectos", spot: { x: 250, y: 190 } },
+  { id: "contact", number: "05", label: "Contacto", spot: { x: 250, y: 52 } },
 ] as const;
 
 export type Section = (typeof sections)[number];

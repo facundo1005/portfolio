@@ -18,7 +18,7 @@ export function Education() {
     <SectionShell section={section}>
       <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12 lg:gap-10">
         <Reveal as="p" className="label-mono text-white/45 lg:col-span-3">
-          Formación
+          Carrera
         </Reveal>
 
         <ol className="relative lg:col-span-9">

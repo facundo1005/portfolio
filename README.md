@@ -12,7 +12,7 @@ Un sitio de una sola página con diseño **editorial y minimalista**, que usa el
 
 ## Características
 
-- **Seis secciones:** Home, About me, Education, Skills, Projects y Contact.
+- **Seis secciones:** Inicio, Sobre mí, Formación, Habilidades, Proyectos y Contacto.
 - **Navegación con identidad propia:**
   - menú a pantalla completa con una media cancha donde cada sección es una posición;
   - riel lateral que muestra la sección activa y el progreso de lectura;
@@ -20,7 +20,7 @@ Un sitio de una sola página con diseño **editorial y minimalista**, que usa el
 - **Animación de entrada en el Home:** la cancha se dibuja, el nombre aparece línea por línea y la pelota hace una parábola hasta convertirse en el punto final del nombre.
 - **Sistema de animaciones reutilizable:** revelado de títulos, entradas escalonadas, líneas que se dibujan y parallax suave. Todo anima solo `transform` y `opacity`.
 - **Microinteracciones discretas:** subrayados animados, flechas que se desplazan y un brillo tenue que sigue al cursor en las tarjetas.
-- **Projects con demo integrada:** [Refugio Patitas Traviesas](https://github.com/facundo1005/refugio-patitas) tiene una demo visual navegable dentro del propio sitio.
+- **Proyectos con demo integrada:** [Refugio Patitas Traviesas](https://github.com/facundo1005/refugio-patitas) tiene una demo visual navegable dentro del propio sitio.
 - **Accesibilidad:** contraste WCAG AA, navegación completa por teclado, enlace para saltar al contenido y respeto de `prefers-reduced-motion`.
 - **Rendimiento:** tipografías del subconjunto latino servidas desde el propio sitio y precargadas, sin imágenes pesadas.
 - **SEO:** metadatos, imagen para redes sociales (Open Graph / Twitter), datos estructurados de Schema.org, `sitemap.xml` y `robots.txt`.
@@ -78,7 +78,7 @@ Se abre en **http://localhost:5173**.
 ```
 src/
 ├── content/site.ts          ← todo el contenido del sitio (textos, skills, proyectos, contacto)
-├── sections/                ← Hero, About, Education, Skills, Projects, Contact
+├── sections/                ← Inicio (Hero), Sobre mí, Formación, Habilidades, Proyectos, Contacto
 ├── components/
 │   ├── motion/Reveal.tsx    ← primitivas de animación reutilizables
 │   ├── court/               ← media cancha en SVG y separadores entre secciones
